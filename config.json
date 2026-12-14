@@ -21,7 +21,7 @@
     "target_rms_db": -20,
     "peak_limit": 0.95,
     "mix": {
-      "score_file": null,
+      "score_file": "audio/real_bansuri.mp3",
       "score_gain": 0.075,
       "effects_gain": 0.58
     }
