@@ -1,6 +1,6 @@
 # Kedarnath V6 developer reproduction
 
-This source bundle regenerates the Hindi portrait film from the bundled narration, scene definitions, and timed edit. Use a fresh writable checkout or extraction directory. The directory name can vary.
+This private source bundle can regenerate the portrait and landscape cuts from the bundled narration, bansuri score, scene definitions, and timed edit. Use a fresh writable checkout or extraction directory. The directory name can vary.
 
 ## Reference environment
 
@@ -110,8 +110,10 @@ Expect 3,581 video frames (about 119.367 s) in the final and 1,791 frames (119.4
 
 ## Bundled inputs and reproduction differences
 
+Run `shasum -a 256 -c SOURCE_INPUTS.sha256` after extracting the private source archive to check that the scripts, media and configuration are intact. The source archive contains the inputs to regenerate the film. The production `share_package/` is the separate collection of finished MP4s, Hindi subtitles, audio stems, stills and release metadata.
+
 - `config.json` defines the look, render profiles and font. `timeline.json` carries shots and timed Hindi words. The phrase grouping in `scripts/compile.py` supplies the caption wording and the compositor generates the SRT.
-- `audio/voice_master.wav` is the only recorded audio the scripts read. The compiler generates score, effects, thunder and the mastered mix. Individual takes named in historical timeline data are unused.
+- `audio/voice_master.wav` supplies the approved Hindi narration. `audio/real_bansuri.mp3` is the supplied V5 flute recording used as the V6 score. The compiler builds the effects, thunder and final mix. Individual takes named in historical timeline data are unused.
 - `assets/jai_shree_kedar_board.png` is the scene's sign texture. `video-metadata.json` supplies the title and description.
 - `assets/fonts/NotoSansDevanagari.ttf` supplies Hindi and Latin glyphs under SIL Open Font License 1.1, included in `assets/fonts/OFL.txt`. It comes from Google Fonts commit `2bc5d431b584d89e646214bf6cfa75494e76ceea`. Text metrics differ slightly from the production Kohinoor and Arial fonts, and the approximate-height banner uses a tilde.
 
@@ -157,8 +159,10 @@ Use `--reuse-picture` after audio-only changes. It reads the existing conformed 
 "$V6_PYTHON" -B scripts/run.py package
 ```
 
-Mix controls are in `config.json` under `audio.mix`. The packaged score stem is the standalone score before the fixed gain is applied. The only required recorded input remains `audio/voice_master.wav`.
+Mix controls are in `config.json` under `audio.mix`. Both recorded audio inputs are included. The packaged score stem is the standalone score before the fixed gain is applied.
 
-### Use a local score recording
+### Music and source provenance
 
-For the V5 reference sound, supply your own copy of `real_bansuri.mp3` in `audio/`, set `audio.mix.score_file` to `audio/real_bansuri.mp3`, and set `audio.mix.score_gain` to `0.075`. This applies a fixed −22.5 dB gain to the supplied score. The compiler uses one recording as the score and replaces the synth pad. It trims the recording to the cut and fades the end. A configured recording must exist within the workspace and be long enough for the cut. A null `score_file` selects the portable synthesis fallback. The supplied recording itself is kept in production and is excluded from the source bundle.
+The default `audio.mix.score_file` selects the bundled `audio/real_bansuri.mp3`. It matches the supplied V5 asset byte for byte. The compiler trims the recording to the cut, fades its ending, and applies a constant gain of `0.075` (−22.5 dB) after mastering dialogue and effects. The gain stays fixed across speech and pauses for both aspect ratios. A different recording must be local to the workspace and cover the cut. A null `score_file` deliberately selects the synthesis fallback.
+
+The narration, sign artwork, and flute recording are project inputs. The original author and redistribution terms for the supplied MP3 are not recorded here. Keep this source archive private. The Noto font includes its SIL licence in `assets/fonts/OFL.txt`. No original Kohinoor or Arial font files are required.
