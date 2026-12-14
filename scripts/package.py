@@ -1,4 +1,5 @@
 """Validate and collect the completed Hindi release under v6/share_package."""
+import argparse
 import hashlib
 import json
 import math
@@ -7,16 +8,14 @@ import shutil
 import subprocess
 import tempfile
 
-from paths import require_isolated
+from paths import Layout, add_aspect_argument, require_isolated
 
 ROOT = Path(__file__).resolve().parents[1]
-DELIVERY = ROOT / "deliverables"
-STEMS = {
-    "narration.wav": ROOT / "audio/voice_master.wav",
-    "score.wav": ROOT / "build/final/ambient_score_v5.wav",
-    "effects.wav": ROOT / "build/final/sfx_bus_v5.wav",
-    "thunder.wav": ROOT / "build/final/thunder_bus_v5.wav",
-    "master.wav": ROOT / "build/final/master.wav",
+GENERATED_STEMS = {
+    "score.wav": "ambient_score_v5.wav",
+    "effects.wav": "sfx_bus_v5.wav",
+    "thunder.wav": "thunder_bus_v5.wav",
+    "master.wav": "master.wav",
 }
 
 
@@ -74,14 +73,20 @@ def probe_video(path, profile, duration):
             "audio_end_offset_seconds": round(end_offset, 6), "full_decode": True}
 
 
-def collect_if_ready(required=False):
+def collect_if_ready(required=False, aspect="9:16"):
     require_isolated(ROOT)
+    layout = Layout(ROOT, aspect)
+    name = "Kedarnath-16x9" if layout.landscape else "Kedarnath"
+    final_name = f"{name}.mp4"
+    audio_dir = f"audio{layout.suffix}"
     sources = {
-        "Kedarnath.mp4": DELIVERY / "final.mp4",
-        "Kedarnath-preview.mp4": DELIVERY / "preview.mp4",
-        "Kedarnath-hi.srt": DELIVERY / "kedarnath-hi.srt",
-        "video-metadata.json": ROOT / "video-metadata.json",
-        **{f"audio/{name}": path for name, path in STEMS.items()},
+        final_name: layout.movie("final"),
+        f"{name}-preview.mp4": layout.movie("preview"),
+        f"{name}-hi.srt": layout.subtitles,
+        f"video-metadata{layout.suffix}.json": ROOT / "video-metadata.json",
+        f"{audio_dir}/narration.wav": ROOT / "audio/voice_master.wav",
+        **{f"{audio_dir}/{name}": layout.build / "final" / filename
+           for name, filename in GENERATED_STEMS.items()},
     }
     missing = [str(path.relative_to(ROOT)) for path in sources.values() if not path.is_file()]
     if missing:
@@ -93,22 +98,24 @@ def collect_if_ready(required=False):
     config = json.loads((ROOT / "config.json").read_text())
     timeline = json.loads((ROOT / "timeline.json").read_text())
     duration = max(timeline["total_duration"], timeline["segments"][-1]["words"][-1]["end"] + 1.2)
-    media = {mode: probe_video(DELIVERY / f"{mode}.mp4", profile, duration)
-             for mode, profile in config["render"].items()}
-    share = ROOT / "share_package"
-    with tempfile.TemporaryDirectory(dir=ROOT / "tmp", prefix="share-") as temporary:
+    media = {mode: probe_video(layout.movie(mode), profile, duration)
+             for mode, profile in layout.render_profiles(config).items()}
+    share = layout.share
+    if layout.landscape:
+        layout.tmp.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=layout.tmp, prefix="share-") as temporary:
         staging = Path(temporary)
         for name, source in sources.items():
             target = staging / name
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(source, target)
-        stills = staging / "stills"
+        stills = staging / f"stills{layout.suffix}"
         stills.mkdir()
         for segment in timeline["segments"]:
             number = segment["id"]
             time = (segment["scene_start"] + segment["scene_end"]) / 2
             subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-ss", f"{time:.3f}",
-                            "-i", str(sources["Kedarnath.mp4"]), "-frames:v", "1", "-q:v", "2",
+                            "-i", str(sources[final_name]), "-frames:v", "1", "-q:v", "2",
                             str(stills / f"segment-{number:02d}.jpg")], check=True)
         checksums = {}
         for path in sorted(staging.rglob("*")):
@@ -121,9 +128,12 @@ def collect_if_ready(required=False):
             (staging / name).replace(target)
         receipt = staging / "manifest.json"
         receipt.write_text(json.dumps({"media": media, "sha256": checksums}, indent=2) + "\n")
-        receipt.replace(share / "manifest.json")
+        receipt.replace(layout.manifest)
     print(f"Verified share package: {share}")
 
 
 if __name__ == "__main__":
-    collect_if_ready(required=True)
+    parser = argparse.ArgumentParser(description=__doc__)
+    add_aspect_argument(parser)
+    args = parser.parse_args()
+    collect_if_ready(required=True, aspect=args.aspect)

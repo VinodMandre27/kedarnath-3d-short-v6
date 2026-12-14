@@ -19,7 +19,12 @@
     "lead_pad_sec": 0.06,
     "tail_keep_sec": 0.14,
     "target_rms_db": -20,
-    "peak_limit": 0.95
+    "peak_limit": 0.95,
+    "mix": {
+      "score_file": null,
+      "score_gain": 0.075,
+      "effects_gain": 0.58
+    }
   },
   "shots": {
     "target_len_sec": 4.0,
@@ -48,6 +53,20 @@
     "preview": {
       "width": 540,
       "height": 960,
+      "fps": 15,
+      "eevee_samples": 8
+    }
+  },
+  "render_16x9": {
+    "final": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "eevee_samples": 64
+    },
+    "preview": {
+      "width": 960,
+      "height": 540,
       "fps": 15,
       "eevee_samples": 8
     }
