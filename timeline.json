@@ -1,0 +1,1996 @@
+{
+  "fps": 30,
+  "voice": {
+    "name": "Sarvam AI - Shubh (hi-IN, 1.00x)",
+    "rate": "1.00x",
+    "pitch": "native"
+  },
+  "total_duration": 118.858,
+  "total_frames": 3566,
+  "master_audio": "audio/voice_master.wav",
+  "captions": {
+    "ass": "captions/captions.ass",
+    "srt": "captions/captions.srt",
+    "events": "captions/caption_events.json"
+  },
+  "segments": [
+    {
+      "id": 1,
+      "text": "2013 की भयानक बाढ़ ने केदारनाथ के पूरे शहर को तबाह कर दिया। तो फिर यह मंदिर आज भी कैसे खड़ा है? समय को पीछे ले चलते हैं।",
+      "source": "custom",
+      "audio_file": "audio/segments/seg_01.wav",
+      "audio_start": 0.0,
+      "audio_end": 10.398,
+      "duration": 10.398,
+      "scene_start": 0.0,
+      "scene_end": 11.148,
+      "scene_start_frame": 0,
+      "scene_end_frame": 334,
+      "script_window": [
+        0,
+        7
+      ],
+      "word_timing": "faster-whisper aligned",
+      "words": [
+        {
+          "text": "2013",
+          "start": 0.04,
+          "end": 0.5,
+          "brk": false
+        },
+        {
+          "text": "की",
+          "start": 0.5,
+          "end": 1.12,
+          "brk": false
+        },
+        {
+          "text": "भयानक",
+          "start": 1.12,
+          "end": 1.68,
+          "brk": false
+        },
+        {
+          "text": "बाढ़",
+          "start": 1.68,
+          "end": 2.08,
+          "brk": false
+        },
+        {
+          "text": "ने",
+          "start": 2.08,
+          "end": 2.22,
+          "brk": false
+        },
+        {
+          "text": "केदारनाथ",
+          "start": 2.22,
+          "end": 3.4,
+          "brk": false
+        },
+        {
+          "text": "के",
+          "start": 3.4,
+          "end": 3.62,
+          "brk": false
+        },
+        {
+          "text": "पूरे",
+          "start": 3.62,
+          "end": 4.18,
+          "brk": false
+        },
+        {
+          "text": "शहर",
+          "start": 4.18,
+          "end": 4.62,
+          "brk": false
+        },
+        {
+          "text": "को",
+          "start": 4.62,
+          "end": 4.86,
+          "brk": false
+        },
+        {
+          "text": "तबाह",
+          "start": 4.86,
+          "end": 5.44,
+          "brk": false
+        },
+        {
+          "text": "कर",
+          "start": 5.44,
+          "end": 5.54,
+          "brk": false
+        },
+        {
+          "text": "दिया",
+          "start": 5.54,
+          "end": 5.82,
+          "brk": true
+        },
+        {
+          "text": "तो",
+          "start": 6.1,
+          "end": 6.22,
+          "brk": false
+        },
+        {
+          "text": "फिर",
+          "start": 6.22,
+          "end": 6.42,
+          "brk": false
+        },
+        {
+          "text": "यह",
+          "start": 6.42,
+          "end": 6.56,
+          "brk": false
+        },
+        {
+          "text": "मंदिर",
+          "start": 6.56,
+          "end": 7.02,
+          "brk": false
+        },
+        {
+          "text": "आज",
+          "start": 7.02,
+          "end": 7.38,
+          "brk": false
+        },
+        {
+          "text": "भी",
+          "start": 7.38,
+          "end": 7.7,
+          "brk": false
+        },
+        {
+          "text": "कैसे",
+          "start": 7.7,
+          "end": 8.12,
+          "brk": false
+        },
+        {
+          "text": "खड़ा",
+          "start": 8.13,
+          "end": 8.44,
+          "brk": false
+        },
+        {
+          "text": "है",
+          "start": 8.44,
+          "end": 8.55,
+          "brk": true
+        },
+        {
+          "text": "समय",
+          "start": 8.85,
+          "end": 9.2,
+          "brk": false
+        },
+        {
+          "text": "को",
+          "start": 9.2,
+          "end": 9.36,
+          "brk": false
+        },
+        {
+          "text": "पीछे",
+          "start": 9.36,
+          "end": 9.72,
+          "brk": false
+        },
+        {
+          "text": "ले",
+          "start": 9.72,
+          "end": 9.88,
+          "brk": false
+        },
+        {
+          "text": "चलते",
+          "start": 9.88,
+          "end": 10.2,
+          "brk": false
+        },
+        {
+          "text": "हैं",
+          "start": 10.2,
+          "end": 10.35,
+          "brk": true
+        }
+      ],
+      "shots": [
+        {
+          "index": 1,
+          "start": 0.0,
+          "end": 3.62,
+          "duration": 3.62,
+          "start_frame": 0,
+          "end_frame": 109
+        },
+        {
+          "index": 2,
+          "start": 3.62,
+          "end": 7.38,
+          "duration": 3.76,
+          "start_frame": 109,
+          "end_frame": 221
+        },
+        {
+          "index": 3,
+          "start": 7.38,
+          "end": 11.148,
+          "duration": 3.768,
+          "start_frame": 221,
+          "end_frame": 334
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "text": "माना जाता है कि शुरुआत समुद्र तल से साढ़े तीन किलोमीटर ऊपर, एक नुकीली चट्टान से हुई। इसके चारों ओर नदी के पत्थर रखकर एक छोटा मंदिर बनाया गया।",
+      "source": "custom",
+      "audio_file": "audio/segments/seg_02.wav",
+      "audio_start": 11.148,
+      "audio_end": 24.416,
+      "duration": 13.268,
+      "scene_start": 11.148,
+      "scene_end": 25.166,
+      "scene_start_frame": 334,
+      "scene_end_frame": 755,
+      "script_window": [
+        7,
+        13
+      ],
+      "word_timing": "faster-whisper aligned",
+      "words": [
+        {
+          "text": "माना",
+          "start": 11.188,
+          "end": 11.508,
+          "brk": false
+        },
+        {
+          "text": "जाता",
+          "start": 11.508,
+          "end": 11.788,
+          "brk": false
+        },
+        {
+          "text": "है",
+          "start": 11.788,
+          "end": 11.948,
+          "brk": false
+        },
+        {
+          "text": "कि",
+          "start": 11.948,
+          "end": 12.128,
+          "brk": false
+        },
+        {
+          "text": "शुरुआत",
+          "start": 12.128,
+          "end": 12.768,
+          "brk": false
+        },
+        {
+          "text": "समुद्र",
+          "start": 13.048,
+          "end": 13.508,
+          "brk": false
+        },
+        {
+          "text": "तल",
+          "start": 13.508,
+          "end": 13.748,
+          "brk": false
+        },
+        {
+          "text": "से",
+          "start": 13.748,
+          "end": 14.028,
+          "brk": false
+        },
+        {
+          "text": "साढ़े",
+          "start": 14.028,
+          "end": 14.468,
+          "brk": false
+        },
+        {
+          "text": "तीन",
+          "start": 14.468,
+          "end": 14.868,
+          "brk": false
+        },
+        {
+          "text": "किलोमीटर",
+          "start": 14.868,
+          "end": 15.428,
+          "brk": false
+        },
+        {
+          "text": "ऊपर",
+          "start": 15.428,
+          "end": 15.858,
+          "brk": true
+        },
+        {
+          "text": "एक",
+          "start": 16.068,
+          "end": 16.588,
+          "brk": false
+        },
+        {
+          "text": "नुकीली",
+          "start": 16.588,
+          "end": 17.208,
+          "brk": false
+        },
+        {
+          "text": "चट्टान",
+          "start": 17.228,
+          "end": 17.648,
+          "brk": false
+        },
+        {
+          "text": "से",
+          "start": 17.648,
+          "end": 17.828,
+          "brk": false
+        },
+        {
+          "text": "हुई",
+          "start": 17.828,
+          "end": 18.108,
+          "brk": true
+        },
+        {
+          "text": "इसके",
+          "start": 18.588,
+          "end": 19.188,
+          "brk": false
+        },
+        {
+          "text": "चारों",
+          "start": 19.238,
+          "end": 19.768,
+          "brk": false
+        },
+        {
+          "text": "ओर",
+          "start": 19.768,
+          "end": 20.088,
+          "brk": false
+        },
+        {
+          "text": "नदी",
+          "start": 20.088,
+          "end": 20.768,
+          "brk": false
+        },
+        {
+          "text": "के",
+          "start": 20.768,
+          "end": 20.968,
+          "brk": false
+        },
+        {
+          "text": "पत्थर",
+          "start": 20.998,
+          "end": 21.448,
+          "brk": false
+        },
+        {
+          "text": "रखकर",
+          "start": 21.448,
+          "end": 21.968,
+          "brk": false
+        },
+        {
+          "text": "एक",
+          "start": 21.968,
+          "end": 22.688,
+          "brk": false
+        },
+        {
+          "text": "छोटा",
+          "start": 22.748,
+          "end": 23.268,
+          "brk": false
+        },
+        {
+          "text": "मंदिर",
+          "start": 23.268,
+          "end": 23.668,
+          "brk": false
+        },
+        {
+          "text": "बनाया",
+          "start": 23.668,
+          "end": 24.008,
+          "brk": false
+        },
+        {
+          "text": "गया",
+          "start": 24.008,
+          "end": 24.308,
+          "brk": true
+        }
+      ],
+      "shots": [
+        {
+          "index": 1,
+          "start": 11.148,
+          "end": 14.468,
+          "duration": 3.32,
+          "start_frame": 334,
+          "end_frame": 434
+        },
+        {
+          "index": 2,
+          "start": 14.468,
+          "end": 17.828,
+          "duration": 3.36,
+          "start_frame": 434,
+          "end_frame": 535
+        },
+        {
+          "index": 3,
+          "start": 17.828,
+          "end": 21.448,
+          "duration": 3.62,
+          "start_frame": 535,
+          "end_frame": 643
+        },
+        {
+          "index": 4,
+          "start": 21.448,
+          "end": 25.166,
+          "duration": 3.718,
+          "start_frame": 643,
+          "end_frame": 755
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "text": "लेकिन पहली ही सर्दी में भारी बर्फबारी इसे ढक लेती है, और पत्थर खिसक जाते हैं। इसलिए एक ऊँचा पत्थर का चबूतरा बनाया गया।",
+      "source": "custom",
+      "audio_file": "audio/segments/seg_03.wav",
+      "audio_start": 25.166,
+      "audio_end": 37.814,
+      "duration": 12.648,
+      "scene_start": 25.166,
+      "scene_end": 38.314,
+      "scene_start_frame": 755,
+      "scene_end_frame": 1149,
+      "script_window": [
+        13,
+        19
+      ],
+      "word_timing": "faster-whisper aligned",
+      "words": [
+        {
+          "text": "लेकिन",
+          "start": 25.316,
+          "end": 25.666,
+          "brk": false
+        },
+        {
+          "text": "पहली",
+          "start": 25.666,
+          "end": 26.186,
+          "brk": false
+        },
+        {
+          "text": "ही",
+          "start": 26.186,
+          "end": 26.446,
+          "brk": false
+        },
+        {
+          "text": "सर्दी",
+          "start": 26.446,
+          "end": 27.006,
+          "brk": false
+        },
+        {
+          "text": "में",
+          "start": 27.006,
+          "end": 27.406,
+          "brk": false
+        },
+        {
+          "text": "भारी",
+          "start": 27.676,
+          "end": 28.186,
+          "brk": false
+        },
+        {
+          "text": "बर्फबारी",
+          "start": 28.186,
+          "end": 29.106,
+          "brk": false
+        },
+        {
+          "text": "इसे",
+          "start": 29.106,
+          "end": 29.786,
+          "brk": false
+        },
+        {
+          "text": "ढक",
+          "start": 29.786,
+          "end": 30.006,
+          "brk": false
+        },
+        {
+          "text": "लेती",
+          "start": 30.006,
+          "end": 30.386,
+          "brk": false
+        },
+        {
+          "text": "है",
+          "start": 30.386,
+          "end": 31.166,
+          "brk": true
+        },
+        {
+          "text": "और",
+          "start": 31.206,
+          "end": 31.426,
+          "brk": false
+        },
+        {
+          "text": "पत्थर",
+          "start": 31.426,
+          "end": 32.226,
+          "brk": false
+        },
+        {
+          "text": "खिसक",
+          "start": 32.226,
+          "end": 33.026,
+          "brk": false
+        },
+        {
+          "text": "जाते",
+          "start": 33.056,
+          "end": 33.386,
+          "brk": false
+        },
+        {
+          "text": "हैं",
+          "start": 33.386,
+          "end": 33.566,
+          "brk": true
+        },
+        {
+          "text": "इसलिए",
+          "start": 33.836,
+          "end": 34.346,
+          "brk": false
+        },
+        {
+          "text": "एक",
+          "start": 34.616,
+          "end": 35.226,
+          "brk": false
+        },
+        {
+          "text": "ऊँचा",
+          "start": 35.436,
+          "end": 35.826,
+          "brk": false
+        },
+        {
+          "text": "पत्थर",
+          "start": 35.826,
+          "end": 36.326,
+          "brk": false
+        },
+        {
+          "text": "का",
+          "start": 36.326,
+          "end": 36.506,
+          "brk": false
+        },
+        {
+          "text": "चबूतरा",
+          "start": 36.536,
+          "end": 37.126,
+          "brk": false
+        },
+        {
+          "text": "बनाया",
+          "start": 37.126,
+          "end": 37.446,
+          "brk": false
+        },
+        {
+          "text": "गया",
+          "start": 37.446,
+          "end": 37.756,
+          "brk": true
+        }
+      ],
+      "shots": [
+        {
+          "index": 1,
+          "start": 25.166,
+          "end": 29.786,
+          "duration": 4.62,
+          "start_frame": 755,
+          "end_frame": 894
+        },
+        {
+          "index": 2,
+          "start": 29.786,
+          "end": 33.836,
+          "duration": 4.05,
+          "start_frame": 894,
+          "end_frame": 1015
+        },
+        {
+          "index": 3,
+          "start": 33.836,
+          "end": 38.314,
+          "duration": 4.478,
+          "start_frame": 1015,
+          "end_frame": 1149
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "text": "इस पर भारी ग्रे पत्थर की सिल्लियां बिछाई गईं, जिसे 'अधिष्ठान' कहते हैं। सिल्लियां फिसलें नहीं, इसलिए कारीगरों ने इन्हें लोहे के क्लैम्प्स से आपस में लॉक कर दिया।",
+      "source": "custom",
+      "audio_file": "audio/segments/seg_04.wav",
+      "audio_start": 38.314,
+      "audio_end": 50.31,
+      "duration": 11.996,
+      "scene_start": 38.314,
+      "scene_end": 50.81,
+      "scene_start_frame": 1149,
+      "scene_end_frame": 1524,
+      "script_window": [
+        19,
+        27
+      ],
+      "word_timing": "faster-whisper aligned",
+      "words": [
+        {
+          "text": "इस",
+          "start": 38.354,
+          "end": 38.574,
+          "brk": false
+        },
+        {
+          "text": "पर",
+          "start": 38.594,
+          "end": 38.814,
+          "brk": false
+        },
+        {
+          "text": "भारी",
+          "start": 38.814,
+          "end": 39.234,
+          "brk": false
+        },
+        {
+          "text": "ग्रे",
+          "start": 39.234,
+          "end": 39.494,
+          "brk": false
+        },
+        {
+          "text": "पत्थर",
+          "start": 39.494,
+          "end": 39.954,
+          "brk": false
+        },
+        {
+          "text": "की",
+          "start": 39.954,
+          "end": 40.074,
+          "brk": false
+        },
+        {
+          "text": "सिल्लियां",
+          "start": 40.074,
+          "end": 40.814,
+          "brk": false
+        },
+        {
+          "text": "बिछाई",
+          "start": 40.814,
+          "end": 41.254,
+          "brk": false
+        },
+        {
+          "text": "गईं",
+          "start": 41.254,
+          "end": 41.814,
+          "brk": true
+        },
+        {
+          "text": "जिसे",
+          "start": 41.814,
+          "end": 42.214,
+          "brk": false
+        },
+        {
+          "text": "अधिष्ठान",
+          "start": 42.214,
+          "end": 42.874,
+          "brk": false
+        },
+        {
+          "text": "कहते",
+          "start": 42.874,
+          "end": 43.194,
+          "brk": false
+        },
+        {
+          "text": "हैं",
+          "start": 43.194,
+          "end": 43.334,
+          "brk": true
+        },
+        {
+          "text": "सिल्लियां",
+          "start": 43.594,
+          "end": 44.144,
+          "brk": false
+        },
+        {
+          "text": "फिसलें",
+          "start": 44.174,
+          "end": 44.594,
+          "brk": false
+        },
+        {
+          "text": "नहीं",
+          "start": 44.594,
+          "end": 45.314,
+          "brk": true
+        },
+        {
+          "text": "इसलिए",
+          "start": 45.324,
+          "end": 45.734,
+          "brk": false
+        },
+        {
+          "text": "कारीगरों",
+          "start": 45.734,
+          "end": 46.374,
+          "brk": false
+        },
+        {
+          "text": "ने",
+          "start": 46.374,
+          "end": 46.474,
+          "brk": false
+        },
+        {
+          "text": "इन्हें",
+          "start": 46.474,
+          "end": 46.974,
+          "brk": false
+        },
+        {
+          "text": "लोहे",
+          "start": 46.974,
+          "end": 47.414,
+          "brk": false
+        },
+        {
+          "text": "के",
+          "start": 47.414,
+          "end": 47.574,
+          "brk": false
+        },
+        {
+          "text": "क्लैम्प्स",
+          "start": 47.574,
+          "end": 48.194,
+          "brk": false
+        },
+        {
+          "text": "से",
+          "start": 48.194,
+          "end": 48.294,
+          "brk": false
+        },
+        {
+          "text": "आपस",
+          "start": 48.294,
+          "end": 49.134,
+          "brk": false
+        },
+        {
+          "text": "में",
+          "start": 49.134,
+          "end": 49.374,
+          "brk": false
+        },
+        {
+          "text": "लॉक",
+          "start": 49.374,
+          "end": 49.674,
+          "brk": false
+        },
+        {
+          "text": "कर",
+          "start": 49.754,
+          "end": 49.914,
+          "brk": false
+        },
+        {
+          "text": "दिया",
+          "start": 49.914,
+          "end": 50.244,
+          "brk": true
+        }
+      ],
+      "shots": [
+        {
+          "index": 1,
+          "start": 38.314,
+          "end": 42.214,
+          "duration": 3.9,
+          "start_frame": 1149,
+          "end_frame": 1266
+        },
+        {
+          "index": 2,
+          "start": 42.214,
+          "end": 46.474,
+          "duration": 4.26,
+          "start_frame": 1266,
+          "end_frame": 1394
+        },
+        {
+          "index": 3,
+          "start": 46.474,
+          "end": 50.81,
+          "duration": 4.336,
+          "start_frame": 1394,
+          "end_frame": 1524
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "text": "अब इस चट्टान के ऊपर 80 फीट ऊँचा शिखर बनाया गया।",
+      "source": "custom",
+      "audio_file": "audio/segments/seg_05.wav",
+      "audio_start": 50.81,
+      "audio_end": 54.646,
+      "duration": 3.836,
+      "scene_start": 50.81,
+      "scene_end": 55.146,
+      "scene_start_frame": 1524,
+      "scene_end_frame": 1654,
+      "script_window": [
+        27,
+        33
+      ],
+      "word_timing": "faster-whisper aligned",
+      "words": [
+        {
+          "text": "अब",
+          "start": 50.85,
+          "end": 51.05,
+          "brk": false
+        },
+        {
+          "text": "इस",
+          "start": 51.05,
+          "end": 51.19,
+          "brk": false
+        },
+        {
+          "text": "चट्टान",
+          "start": 51.19,
+          "end": 51.69,
+          "brk": false
+        },
+        {
+          "text": "के",
+          "start": 51.69,
+          "end": 51.87,
+          "brk": false
+        },
+        {
+          "text": "ऊपर",
+          "start": 51.87,
+          "end": 52.19,
+          "brk": false
+        },
+        {
+          "text": "80",
+          "start": 52.19,
+          "end": 52.51,
+          "brk": false
+        },
+        {
+          "text": "फीट",
+          "start": 52.51,
+          "end": 52.97,
+          "brk": false
+        },
+        {
+          "text": "ऊँचा",
+          "start": 53.02,
+          "end": 53.45,
+          "brk": false
+        },
+        {
+          "text": "शिखर",
+          "start": 53.45,
+          "end": 53.89,
+          "brk": false
+        },
+        {
+          "text": "बनाया",
+          "start": 53.89,
+          "end": 54.31,
+          "brk": false
+        },
+        {
+          "text": "गया",
+          "start": 54.31,
+          "end": 54.55,
+          "brk": true
+        }
+      ],
+      "shots": [
+        {
+          "index": 1,
+          "start": 50.81,
+          "end": 55.146,
+          "duration": 4.336,
+          "start_frame": 1524,
+          "end_frame": 1654
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "text": "सामने भक्तों के लिए एक मंडप, और दरवाजे की ओर मुख किए हुए पत्थर के नंदी।",
+      "source": "custom",
+      "audio_file": "audio/segments/seg_06.wav",
+      "audio_start": 55.146,
+      "audio_end": 62.092,
+      "duration": 6.946,
+      "scene_start": 55.146,
+      "scene_end": 62.592,
+      "scene_start_frame": 1654,
+      "scene_end_frame": 1878,
+      "script_window": [
+        33,
+        39
+      ],
+      "word_timing": "faster-whisper aligned",
+      "words": [
+        {
+          "text": "सामने",
+          "start": 55.186,
+          "end": 55.746,
+          "brk": false
+        },
+        {
+          "text": "भक्तों",
+          "start": 55.746,
+          "end": 56.306,
+          "brk": false
+        },
+        {
+          "text": "के",
+          "start": 56.306,
+          "end": 56.446,
+          "brk": false
+        },
+        {
+          "text": "लिए",
+          "start": 56.446,
+          "end": 56.586,
+          "brk": false
+        },
+        {
+          "text": "एक",
+          "start": 56.586,
+          "end": 56.726,
+          "brk": false
+        },
+        {
+          "text": "मंडप",
+          "start": 56.726,
+          "end": 57.706,
+          "brk": true
+        },
+        {
+          "text": "और",
+          "start": 57.706,
+          "end": 57.866,
+          "brk": false
+        },
+        {
+          "text": "दरवाजे",
+          "start": 57.866,
+          "end": 58.526,
+          "brk": false
+        },
+        {
+          "text": "की",
+          "start": 58.526,
+          "end": 58.766,
+          "brk": false
+        },
+        {
+          "text": "ओर",
+          "start": 58.766,
+          "end": 59.106,
+          "brk": false
+        },
+        {
+          "text": "मुख",
+          "start": 59.106,
+          "end": 59.446,
+          "brk": false
+        },
+        {
+          "text": "किए",
+          "start": 59.446,
+          "end": 59.886,
+          "brk": false
+        },
+        {
+          "text": "हुए",
+          "start": 59.886,
+          "end": 60.146,
+          "brk": false
+        },
+        {
+          "text": "पत्थर",
+          "start": 60.146,
+          "end": 61.146,
+          "brk": false
+        },
+        {
+          "text": "के",
+          "start": 61.146,
+          "end": 61.386,
+          "brk": false
+        },
+        {
+          "text": "नंदी",
+          "start": 61.386,
+          "end": 61.996,
+          "brk": true
+        }
+      ],
+      "shots": [
+        {
+          "index": 1,
+          "start": 55.146,
+          "end": 58.766,
+          "duration": 3.62,
+          "start_frame": 1654,
+          "end_frame": 1763
+        },
+        {
+          "index": 2,
+          "start": 58.766,
+          "end": 62.592,
+          "duration": 3.826,
+          "start_frame": 1763,
+          "end_frame": 1878
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "text": "हर सर्दी में घाटी बर्फ से ढक जाती है, इसलिए कपाट बंद कर मूर्ति को ऊखीमठ ले जाया जाता है।",
+      "source": "custom",
+      "audio_file": "audio/segments/seg_07.wav",
+      "audio_start": 62.592,
+      "audio_end": 70.09,
+      "duration": 7.498,
+      "scene_start": 62.592,
+      "scene_end": 70.59,
+      "scene_start_frame": 1878,
+      "scene_end_frame": 2118,
+      "script_window": [
+        39,
+        44
+      ],
+      "word_timing": "faster-whisper aligned",
+      "words": [
+        {
+          "text": "हर",
+          "start": 62.632,
+          "end": 62.852,
+          "brk": false
+        },
+        {
+          "text": "सर्दी",
+          "start": 62.852,
+          "end": 63.272,
+          "brk": false
+        },
+        {
+          "text": "में",
+          "start": 63.272,
+          "end": 63.592,
+          "brk": false
+        },
+        {
+          "text": "घाटी",
+          "start": 63.592,
+          "end": 64.032,
+          "brk": false
+        },
+        {
+          "text": "बर्फ",
+          "start": 64.032,
+          "end": 64.332,
+          "brk": false
+        },
+        {
+          "text": "से",
+          "start": 64.332,
+          "end": 64.492,
+          "brk": false
+        },
+        {
+          "text": "ढक",
+          "start": 64.492,
+          "end": 64.632,
+          "brk": false
+        },
+        {
+          "text": "जाती",
+          "start": 64.632,
+          "end": 65.032,
+          "brk": false
+        },
+        {
+          "text": "है",
+          "start": 65.032,
+          "end": 65.692,
+          "brk": true
+        },
+        {
+          "text": "इसलिए",
+          "start": 65.692,
+          "end": 66.312,
+          "brk": false
+        },
+        {
+          "text": "कपाट",
+          "start": 66.312,
+          "end": 66.852,
+          "brk": false
+        },
+        {
+          "text": "बंद",
+          "start": 66.852,
+          "end": 67.192,
+          "brk": false
+        },
+        {
+          "text": "कर",
+          "start": 67.192,
+          "end": 67.392,
+          "brk": false
+        },
+        {
+          "text": "मूर्ति",
+          "start": 67.392,
+          "end": 68.312,
+          "brk": false
+        },
+        {
+          "text": "को",
+          "start": 68.312,
+          "end": 68.512,
+          "brk": false
+        },
+        {
+          "text": "ऊखीमठ",
+          "start": 68.512,
+          "end": 69.152,
+          "brk": false
+        },
+        {
+          "text": "ले",
+          "start": 69.152,
+          "end": 69.332,
+          "brk": false
+        },
+        {
+          "text": "जाया",
+          "start": 69.332,
+          "end": 69.612,
+          "brk": false
+        },
+        {
+          "text": "जाता",
+          "start": 69.612,
+          "end": 69.932,
+          "brk": false
+        },
+        {
+          "text": "है",
+          "start": 69.932,
+          "end": 70.052,
+          "brk": true
+        }
+      ],
+      "shots": [
+        {
+          "index": 1,
+          "start": 62.592,
+          "end": 66.852,
+          "duration": 4.26,
+          "start_frame": 1878,
+          "end_frame": 2006
+        },
+        {
+          "index": 2,
+          "start": 66.852,
+          "end": 70.59,
+          "duration": 3.738,
+          "start_frame": 2006,
+          "end_frame": 2118
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "text": "दीवारों पर दिखने वाली ये बारीक खरोंचें एक भूवैज्ञानिक के मुताबिक ग्लेशियर के निशान हैं। माना जाता है कि मंदिर 400 साल तक बर्फ में दबा रहा।",
+      "source": "custom",
+      "audio_file": "audio/segments/seg_08.wav",
+      "audio_start": 70.59,
+      "audio_end": 81.794,
+      "duration": 11.204,
+      "scene_start": 70.59,
+      "scene_end": 82.544,
+      "scene_start_frame": 2118,
+      "scene_end_frame": 2476,
+      "script_window": [
+        44,
+        52
+      ],
+      "word_timing": "faster-whisper aligned",
+      "words": [
+        {
+          "text": "दीवारों",
+          "start": 70.63,
+          "end": 71.17,
+          "brk": false
+        },
+        {
+          "text": "पर",
+          "start": 71.17,
+          "end": 71.27,
+          "brk": false
+        },
+        {
+          "text": "दिखने",
+          "start": 71.27,
+          "end": 71.59,
+          "brk": false
+        },
+        {
+          "text": "वाली",
+          "start": 71.59,
+          "end": 71.85,
+          "brk": false
+        },
+        {
+          "text": "ये",
+          "start": 71.85,
+          "end": 71.95,
+          "brk": false
+        },
+        {
+          "text": "बारीक",
+          "start": 71.95,
+          "end": 72.45,
+          "brk": false
+        },
+        {
+          "text": "खरोंचें",
+          "start": 72.45,
+          "end": 73.65,
+          "brk": false
+        },
+        {
+          "text": "एक",
+          "start": 73.65,
+          "end": 73.87,
+          "brk": false
+        },
+        {
+          "text": "भूवैज्ञानिक",
+          "start": 73.87,
+          "end": 74.91,
+          "brk": false
+        },
+        {
+          "text": "के",
+          "start": 74.97,
+          "end": 75.07,
+          "brk": false
+        },
+        {
+          "text": "मुताबिक",
+          "start": 75.07,
+          "end": 75.67,
+          "brk": false
+        },
+        {
+          "text": "ग्लेशियर",
+          "start": 75.67,
+          "end": 76.69,
+          "brk": false
+        },
+        {
+          "text": "के",
+          "start": 76.72,
+          "end": 76.81,
+          "brk": false
+        },
+        {
+          "text": "निशान",
+          "start": 76.81,
+          "end": 77.25,
+          "brk": false
+        },
+        {
+          "text": "हैं",
+          "start": 77.25,
+          "end": 77.41,
+          "brk": true
+        },
+        {
+          "text": "माना",
+          "start": 77.72,
+          "end": 78.07,
+          "brk": false
+        },
+        {
+          "text": "जाता",
+          "start": 78.07,
+          "end": 78.37,
+          "brk": false
+        },
+        {
+          "text": "है",
+          "start": 78.37,
+          "end": 78.51,
+          "brk": false
+        },
+        {
+          "text": "कि",
+          "start": 78.51,
+          "end": 78.69,
+          "brk": false
+        },
+        {
+          "text": "मंदिर",
+          "start": 78.69,
+          "end": 79.05,
+          "brk": false
+        },
+        {
+          "text": "400",
+          "start": 79.05,
+          "end": 79.61,
+          "brk": false
+        },
+        {
+          "text": "साल",
+          "start": 79.61,
+          "end": 80.23,
+          "brk": false
+        },
+        {
+          "text": "तक",
+          "start": 80.23,
+          "end": 80.47,
+          "brk": false
+        },
+        {
+          "text": "बर्फ",
+          "start": 80.51,
+          "end": 80.99,
+          "brk": false
+        },
+        {
+          "text": "में",
+          "start": 80.99,
+          "end": 81.21,
+          "brk": false
+        },
+        {
+          "text": "दबा",
+          "start": 81.21,
+          "end": 81.45,
+          "brk": false
+        },
+        {
+          "text": "रहा",
+          "start": 81.45,
+          "end": 81.7,
+          "brk": true
+        }
+      ],
+      "shots": [
+        {
+          "index": 1,
+          "start": 70.59,
+          "end": 74.97,
+          "duration": 4.38,
+          "start_frame": 2118,
+          "end_frame": 2249
+        },
+        {
+          "index": 2,
+          "start": 74.97,
+          "end": 78.51,
+          "duration": 3.54,
+          "start_frame": 2249,
+          "end_frame": 2355
+        },
+        {
+          "index": 3,
+          "start": 78.51,
+          "end": 82.544,
+          "duration": 4.034,
+          "start_frame": 2355,
+          "end_frame": 2476
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "text": "फिर आया जून 2013। भयानक बारिश के बाद ग्लेशियर झील फटी। हज़ारों लोगों की जान गई... लेकिन एक विशाल चट्टान ठीक मंदिर के पीछे आकर रुक गई।",
+      "source": "custom",
+      "audio_file": "audio/segments/seg_09.wav",
+      "audio_start": 82.544,
+      "audio_end": 96.374,
+      "duration": 13.83,
+      "scene_start": 82.544,
+      "scene_end": 96.874,
+      "scene_start_frame": 2476,
+      "scene_end_frame": 2906,
+      "script_window": [
+        52,
+        61
+      ],
+      "word_timing": "faster-whisper aligned",
+      "words": [
+        {
+          "text": "फिर",
+          "start": 82.584,
+          "end": 82.804,
+          "brk": false
+        },
+        {
+          "text": "आया",
+          "start": 82.804,
+          "end": 83.044,
+          "brk": false
+        },
+        {
+          "text": "जून",
+          "start": 83.044,
+          "end": 83.524,
+          "brk": false
+        },
+        {
+          "text": "2013",
+          "start": 83.524,
+          "end": 84.874,
+          "brk": true
+        },
+        {
+          "text": "भयानक",
+          "start": 85.474,
+          "end": 86.064,
+          "brk": false
+        },
+        {
+          "text": "बारिश",
+          "start": 86.064,
+          "end": 86.504,
+          "brk": false
+        },
+        {
+          "text": "के",
+          "start": 86.504,
+          "end": 86.664,
+          "brk": false
+        },
+        {
+          "text": "बाद",
+          "start": 86.664,
+          "end": 87.004,
+          "brk": false
+        },
+        {
+          "text": "ग्लेशियर",
+          "start": 87.004,
+          "end": 88.024,
+          "brk": false
+        },
+        {
+          "text": "झील",
+          "start": 88.024,
+          "end": 88.364,
+          "brk": false
+        },
+        {
+          "text": "फटी",
+          "start": 88.364,
+          "end": 89.204,
+          "brk": true
+        },
+        {
+          "text": "हज़ारों",
+          "start": 89.204,
+          "end": 89.924,
+          "brk": false
+        },
+        {
+          "text": "लोगों",
+          "start": 89.924,
+          "end": 90.224,
+          "brk": false
+        },
+        {
+          "text": "की",
+          "start": 90.224,
+          "end": 90.284,
+          "brk": false
+        },
+        {
+          "text": "जान",
+          "start": 90.284,
+          "end": 90.624,
+          "brk": false
+        },
+        {
+          "text": "गई",
+          "start": 90.624,
+          "end": 90.874,
+          "brk": true
+        },
+        {
+          "text": "लेकिन",
+          "start": 91.354,
+          "end": 91.724,
+          "brk": false
+        },
+        {
+          "text": "एक",
+          "start": 91.724,
+          "end": 92.204,
+          "brk": false
+        },
+        {
+          "text": "विशाल",
+          "start": 92.204,
+          "end": 92.784,
+          "brk": false
+        },
+        {
+          "text": "चट्टान",
+          "start": 92.784,
+          "end": 93.484,
+          "brk": false
+        },
+        {
+          "text": "ठीक",
+          "start": 93.484,
+          "end": 94.404,
+          "brk": false
+        },
+        {
+          "text": "मंदिर",
+          "start": 94.404,
+          "end": 94.884,
+          "brk": false
+        },
+        {
+          "text": "के",
+          "start": 94.884,
+          "end": 95.004,
+          "brk": false
+        },
+        {
+          "text": "पीछे",
+          "start": 95.034,
+          "end": 95.404,
+          "brk": false
+        },
+        {
+          "text": "आकर",
+          "start": 95.404,
+          "end": 95.844,
+          "brk": false
+        },
+        {
+          "text": "रुक",
+          "start": 95.844,
+          "end": 96.084,
+          "brk": false
+        },
+        {
+          "text": "गई",
+          "start": 96.084,
+          "end": 96.244,
+          "brk": true
+        }
+      ],
+      "shots": [
+        {
+          "index": 1,
+          "start": 82.544,
+          "end": 86.064,
+          "duration": 3.52,
+          "start_frame": 2476,
+          "end_frame": 2582
+        },
+        {
+          "index": 2,
+          "start": 86.064,
+          "end": 89.924,
+          "duration": 3.86,
+          "start_frame": 2582,
+          "end_frame": 2698
+        },
+        {
+          "index": 3,
+          "start": 89.924,
+          "end": 93.484,
+          "duration": 3.56,
+          "start_frame": 2698,
+          "end_frame": 2805
+        },
+        {
+          "index": 4,
+          "start": 93.484,
+          "end": 96.874,
+          "duration": 3.39,
+          "start_frame": 2805,
+          "end_frame": 2906
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "text": "भूवैज्ञानिकों का मानना है कि इसी चट्टान ने मंदिर को ढाल बनकर बचाया। बाद में इंजीनियरों ने पाया कि नींव को कोई नुकसान नहीं हुआ। मजबूत पत्थर, ऊँचा चबूतरा, और वो एक चट्टान जिसे किसी इंसान ने नहीं रखा। यही है केदारनाथ।",
+      "source": "custom",
+      "audio_file": "audio/segments/seg_10.wav",
+      "audio_start": 96.874,
+      "audio_end": 118.258,
+      "duration": 21.384,
+      "scene_start": 96.874,
+      "scene_end": 118.858,
+      "scene_start_frame": 2906,
+      "scene_end_frame": 3566,
+      "script_window": [
+        61,
+        72
+      ],
+      "word_timing": "faster-whisper aligned",
+      "words": [
+        {
+          "text": "भूवैज्ञानिकों",
+          "start": 97.024,
+          "end": 98.094,
+          "brk": false
+        },
+        {
+          "text": "का",
+          "start": 98.094,
+          "end": 98.194,
+          "brk": false
+        },
+        {
+          "text": "मानना",
+          "start": 98.194,
+          "end": 98.574,
+          "brk": false
+        },
+        {
+          "text": "है",
+          "start": 98.574,
+          "end": 98.794,
+          "brk": false
+        },
+        {
+          "text": "कि",
+          "start": 98.794,
+          "end": 99.134,
+          "brk": false
+        },
+        {
+          "text": "इसी",
+          "start": 99.134,
+          "end": 99.494,
+          "brk": false
+        },
+        {
+          "text": "चट्टान",
+          "start": 99.494,
+          "end": 100.034,
+          "brk": false
+        },
+        {
+          "text": "ने",
+          "start": 100.034,
+          "end": 100.214,
+          "brk": false
+        },
+        {
+          "text": "मंदिर",
+          "start": 100.214,
+          "end": 101.154,
+          "brk": false
+        },
+        {
+          "text": "को",
+          "start": 101.184,
+          "end": 101.314,
+          "brk": false
+        },
+        {
+          "text": "ढाल",
+          "start": 101.314,
+          "end": 101.774,
+          "brk": false
+        },
+        {
+          "text": "बनकर",
+          "start": 101.774,
+          "end": 102.154,
+          "brk": false
+        },
+        {
+          "text": "बचाया",
+          "start": 102.154,
+          "end": 102.664,
+          "brk": true
+        },
+        {
+          "text": "बाद",
+          "start": 102.984,
+          "end": 103.314,
+          "brk": false
+        },
+        {
+          "text": "में",
+          "start": 103.314,
+          "end": 103.474,
+          "brk": false
+        },
+        {
+          "text": "इंजीनियरों",
+          "start": 103.474,
+          "end": 104.034,
+          "brk": false
+        },
+        {
+          "text": "ने",
+          "start": 104.034,
+          "end": 104.154,
+          "brk": false
+        },
+        {
+          "text": "पाया",
+          "start": 104.154,
+          "end": 104.594,
+          "brk": false
+        },
+        {
+          "text": "कि",
+          "start": 104.594,
+          "end": 105.154,
+          "brk": false
+        },
+        {
+          "text": "नींव",
+          "start": 105.154,
+          "end": 105.694,
+          "brk": false
+        },
+        {
+          "text": "को",
+          "start": 105.694,
+          "end": 105.974,
+          "brk": false
+        },
+        {
+          "text": "कोई",
+          "start": 105.974,
+          "end": 106.474,
+          "brk": false
+        },
+        {
+          "text": "नुकसान",
+          "start": 106.474,
+          "end": 107.034,
+          "brk": false
+        },
+        {
+          "text": "नहीं",
+          "start": 107.034,
+          "end": 107.194,
+          "brk": false
+        },
+        {
+          "text": "हुआ",
+          "start": 107.194,
+          "end": 107.454,
+          "brk": true
+        },
+        {
+          "text": "मजबूत",
+          "start": 107.714,
+          "end": 108.314,
+          "brk": false
+        },
+        {
+          "text": "पत्थर",
+          "start": 108.314,
+          "end": 109.534,
+          "brk": true
+        },
+        {
+          "text": "ऊँचा",
+          "start": 109.534,
+          "end": 109.934,
+          "brk": false
+        },
+        {
+          "text": "चबूतरा",
+          "start": 109.934,
+          "end": 110.974,
+          "brk": true
+        },
+        {
+          "text": "और",
+          "start": 110.974,
+          "end": 111.434,
+          "brk": false
+        },
+        {
+          "text": "वो",
+          "start": 111.434,
+          "end": 111.734,
+          "brk": false
+        },
+        {
+          "text": "एक",
+          "start": 111.734,
+          "end": 112.294,
+          "brk": false
+        },
+        {
+          "text": "चट्टान",
+          "start": 112.294,
+          "end": 113.114,
+          "brk": false
+        },
+        {
+          "text": "जिसे",
+          "start": 113.114,
+          "end": 113.794,
+          "brk": false
+        },
+        {
+          "text": "किसी",
+          "start": 113.804,
+          "end": 114.134,
+          "brk": false
+        },
+        {
+          "text": "इंसान",
+          "start": 114.134,
+          "end": 114.874,
+          "brk": false
+        },
+        {
+          "text": "ने",
+          "start": 114.874,
+          "end": 114.994,
+          "brk": false
+        },
+        {
+          "text": "नहीं",
+          "start": 114.994,
+          "end": 115.134,
+          "brk": false
+        },
+        {
+          "text": "रखा",
+          "start": 115.134,
+          "end": 115.854,
+          "brk": true
+        },
+        {
+          "text": "यही",
+          "start": 115.854,
+          "end": 116.474,
+          "brk": false
+        },
+        {
+          "text": "है",
+          "start": 116.474,
+          "end": 116.774,
+          "brk": false
+        },
+        {
+          "text": "केदारनाथ",
+          "start": 116.774,
+          "end": 118.154,
+          "brk": true
+        }
+      ],
+      "shots": [
+        {
+          "index": 1,
+          "start": 96.874,
+          "end": 101.314,
+          "duration": 4.44,
+          "start_frame": 2906,
+          "end_frame": 3039
+        },
+        {
+          "index": 2,
+          "start": 101.314,
+          "end": 105.694,
+          "duration": 4.38,
+          "start_frame": 3039,
+          "end_frame": 3171
+        },
+        {
+          "index": 3,
+          "start": 105.694,
+          "end": 109.934,
+          "duration": 4.24,
+          "start_frame": 3171,
+          "end_frame": 3298
+        },
+        {
+          "index": 4,
+          "start": 109.934,
+          "end": 114.134,
+          "duration": 4.2,
+          "start_frame": 3298,
+          "end_frame": 3424
+        },
+        {
+          "index": 5,
+          "start": 114.134,
+          "end": 118.858,
+          "duration": 4.724,
+          "start_frame": 3424,
+          "end_frame": 3566
+        }
+      ]
+    }
+  ]
+}

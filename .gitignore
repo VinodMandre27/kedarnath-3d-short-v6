@@ -1,0 +1,10 @@
+/build/
+/renders/
+/stills/
+/deliverables/
+/share_package/
+/tmp/
+/studio.lock
+__pycache__/
+*.py[cod]
+.DS_Store

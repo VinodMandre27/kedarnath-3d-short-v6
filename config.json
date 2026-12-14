@@ -1,0 +1,153 @@
+{
+  "project": "kedarnath_3d_short_v6",
+  "fps": 30,
+  "voice": {
+    "name": "Sarvam AI - Shubh (hi-IN, 1.00x)",
+    "rate": "1.00x",
+    "pitch": "native",
+    "edge_tts_fallback": {
+      "name": "hi-IN-MadhurNeural",
+      "rate": "-5%",
+      "pitch": "-2Hz"
+    }
+  },
+  "audio": {
+    "sample_rate": 44100,
+    "gap_sec": 0.5,
+    "tail_pad_sec": 0.6,
+    "edge_trim_threshold_db": -45,
+    "lead_pad_sec": 0.06,
+    "tail_keep_sec": 0.14,
+    "target_rms_db": -20,
+    "peak_limit": 0.95
+  },
+  "shots": {
+    "target_len_sec": 4.0,
+    "min_len_sec": 2.2
+  },
+  "captions": {
+    "font_path": "assets/fonts/NotoSansDevanagari.ttf",
+    "font_index": 0,
+    "ass_font_name": "Noto Sans Devanagari",
+    "font_size": 78,
+    "max_words_per_chunk": 3,
+    "max_chars_per_chunk": 24,
+    "highlight_color": "#FFD400",
+    "base_color": "#FFFFFF",
+    "outline_color": "#000000",
+    "outline_px": 5,
+    "margin_bottom_px": 420
+  },
+  "render": {
+    "final": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "eevee_samples": 64
+    },
+    "preview": {
+      "width": 540,
+      "height": 960,
+      "fps": 15,
+      "eevee_samples": 8
+    }
+  },
+  "segments": [
+    {
+      "id": 1,
+      "script_window": [
+        0,
+        7
+      ],
+      "text": "2013 की भयानक बाढ़ ने केदारनाथ के पूरे शहर को तबाह कर दिया। तो फिर यह मंदिर आज भी कैसे खड़ा है? समय को पीछे ले चलते हैं।"
+    },
+    {
+      "id": 2,
+      "script_window": [
+        7,
+        13
+      ],
+      "text": "माना जाता है कि शुरुआत समुद्र तल से साढ़े तीन किलोमीटर ऊपर, एक नुकीली चट्टान से हुई। इसके चारों ओर नदी के पत्थर रखकर एक छोटा मंदिर बनाया गया।"
+    },
+    {
+      "id": 3,
+      "script_window": [
+        13,
+        19
+      ],
+      "text": "लेकिन पहली ही सर्दी में भारी बर्फबारी इसे ढक लेती है, और पत्थर खिसक जाते हैं। इसलिए एक ऊँचा पत्थर का चबूतरा बनाया गया।"
+    },
+    {
+      "id": 4,
+      "script_window": [
+        19,
+        27
+      ],
+      "text": "इस पर भारी ग्रे पत्थर की सिल्लियां बिछाई गईं, जिसे 'अधिष्ठान' कहते हैं। सिल्लियां फिसलें नहीं, इसलिए कारीगरों ने इन्हें लोहे के क्लैम्प्स से आपस में लॉक कर दिया।"
+    },
+    {
+      "id": 5,
+      "script_window": [
+        27,
+        33
+      ],
+      "text": "अब इस चट्टान के ऊपर 80 फीट ऊँचा शिखर बनाया गया।"
+    },
+    {
+      "id": 6,
+      "script_window": [
+        33,
+        39
+      ],
+      "text": "सामने भक्तों के लिए एक मंडप, और दरवाजे की ओर मुख किए हुए पत्थर के नंदी।"
+    },
+    {
+      "id": 7,
+      "script_window": [
+        39,
+        44
+      ],
+      "text": "हर सर्दी में घाटी बर्फ से ढक जाती है, इसलिए कपाट बंद कर मूर्ति को ऊखीमठ ले जाया जाता है।"
+    },
+    {
+      "id": 8,
+      "script_window": [
+        44,
+        52
+      ],
+      "text": "दीवारों पर दिखने वाली ये बारीक खरोंचें एक भूवैज्ञानिक के मुताबिक ग्लेशियर के निशान हैं। माना जाता है कि मंदिर 400 साल तक बर्फ में दबा रहा।"
+    },
+    {
+      "id": 9,
+      "script_window": [
+        52,
+        61
+      ],
+      "text": "फिर आया जून 2013। भयानक बारिश के बाद ग्लेशियर झील फटी। हज़ारों लोगों की जान गई... लेकिन एक विशाल चट्टान ठीक मंदिर के पीछे आकर रुक गई।"
+    },
+    {
+      "id": 10,
+      "script_window": [
+        61,
+        72
+      ],
+      "text": "भूवैज्ञानिकों का मानना है कि इसी चट्टान ने मंदिर को ढाल बनकर बचाया। बाद में इंजीनियरों ने पाया कि नींव को कोई नुकसान नहीं हुआ। मजबूत पत्थर, ऊँचा चबूतरा, और वो एक चट्टान जिसे किसी इंसान ने नहीं रखा। यही है केदारनाथ।"
+    }
+  ],
+  "look": {
+    "exposure": -0.08,
+    "sun_radius_degrees": 1.4,
+    "stone_relief_scale": 1.12,
+    "storm_haze": 0.19,
+    "camera_settle_fraction": 0.72,
+    "terrain_samples": 254,
+    "ridge_micro_relief": 1.35,
+    "valley_volume": 0.00065,
+    "distance_haze": 0.21,
+    "iron_light_watts": 1250
+  },
+  "grade": {
+    "contrast": 1.025,
+    "saturation": 1.025
+  }
+}
