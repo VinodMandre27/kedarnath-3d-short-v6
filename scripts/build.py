@@ -45,7 +45,7 @@ from mathutils import Matrix, Vector, noise
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-OUT_DIR = "renders"
+LAYOUT = None
 
 # --------------------------------------------------------------------------- constants
 BOULDER_Y = 9.2          # Bhim Shila rests north (+Y) of the temple
@@ -2035,7 +2035,7 @@ def bhim_pigment():
     import numpy as np
 
     w,h = 1536,544
-    folder = ROOT/"build"
+    folder = LAYOUT.build
     folder.mkdir(exist_ok=True)
     buf = imbuf.new((w,h))
     face = blf.load(str(ROOT / CFG["captions"]["font_path"]))
@@ -2760,7 +2760,7 @@ def portal_mesh():
     # Face UVs read left-to-right when viewed from the approach (south).
     mat,nt,shader=mat_new("Jai Shree Kedar enamel")
     tex=nn(nt,"ShaderNodeTexImage")
-    tex.image=bpy.data.images.load(str(ROOT/"build/jai_shree_kedar_board.png"),check_existing=True)
+    tex.image=bpy.data.images.load(str(LAYOUT.board),check_existing=True)
     tex.image.pack()
     lk(nt,tex.outputs["Color"],shader.inputs["Base Color"])
     lk(nt,tex.outputs["Color"],shader.inputs["Emission Color"])
@@ -3881,6 +3881,11 @@ def pick_recipes(recipes, n):
 def build_cameras(recipes):
     tracks = {}
     sc, impact = S["scene"], S["impact_f"]
+    # Horizontal sensor fit keeps the existing shot direction. Scale the
+    # focal length in landscape to keep the portrait vertical field of view.
+    width, height = sc.render.resolution_x, sc.render.resolution_y
+    aspect_scale = width / height
+    focal_scale = (9 / 16) / aspect_scale if LAYOUT.landscape else 1
     for sid in sorted(SEGS):
         shots = SEGS[sid]["shots"]
         if sid == 6:
@@ -3942,7 +3947,11 @@ def build_cameras(recipes):
                         if local.z >= 0:
                             continue
                         scale = focal / (-local.z * cd.sensor_width)
-                        x, y = 0.5+local.x*scale, 0.5-local.y*scale*1080/1920
+                        if LAYOUT.landscape:
+                            scale *= focal_scale
+                            x, y = 0.5+local.x*scale, 0.5-local.y*scale*aspect_scale
+                        else:
+                            x, y = 0.5+local.x*scale, 0.5-local.y*scale*1080/1920
                         if 0.02 < x < 0.98 and 0.04 < y < 0.95:
                             tracks.setdefault(kind,{})[f] = (x,y)
             for f in sorted(frames):
@@ -3958,11 +3967,11 @@ def build_cameras(recipes):
                 if has_empty:
                     tgt.location = tg
                     tgt.keyframe_insert("location", frame=f)
-                cd.lens = lens
+                cd.lens = lens * focal_scale
                 cd.keyframe_insert("lens", frame=f)
             sc.timeline_markers.new(name, frame=f0).camera = cam
-    (ROOT/"build").mkdir(exist_ok=True)
-    (ROOT/"build/hud_tracks.json").write_text(json.dumps(tracks))
+    LAYOUT.build.mkdir(exist_ok=True)
+    (LAYOUT.build / "hud_tracks.json").write_text(json.dumps(tracks))
     first = bpy.data.objects.get("Cam_01_1")
     if first:
         sc.camera = first
@@ -4021,7 +4030,7 @@ def check_narrated_scene():
     assert clamps and all(o.hide_render and o.location.z == -100 for o in clamps)
     nandi = bpy.data.objects["Nandi"]
     cut = S["nandi_cut"]
-    track = json.loads((ROOT/"build/hud_tracks.json").read_text())["nandi"]
+    track = json.loads((LAYOUT.build / "hud_tracks.json").read_text())["nandi"]
     for f in range(cut,SEGS[6]["scene_end_frame"]):
         sc.frame_set(f)
         assert not nandi.hide_render and abs(nandi.location.x)<.001 and abs(nandi.location.y+22.5)<.001
@@ -4045,7 +4054,7 @@ def render_segments(args, ids):
     mode = "preview" if args.preview else "final"
     fps_out = CFG["render"][mode]["fps"]
     sc.frame_step = max(1, int(round(FPS / float(fps_out))))
-    out_dir = ROOT / OUT_DIR / mode
+    out_dir = LAYOUT.renders / mode
     out_dir.mkdir(parents=True, exist_ok=True)
     for sid in ids:
         out = out_dir / f"seg_{sid:02d}.mp4"
@@ -4056,7 +4065,7 @@ def render_segments(args, ids):
         pending.unlink(missing_ok=True)
         seg = SEGS[sid]
         f0, f1 = seg["scene_start_frame"], seg["scene_end_frame"] - 1
-        fdir = ROOT / OUT_DIR / "_frames" / mode / f"seg_{sid:02d}"
+        fdir = LAYOUT.renders / "_frames" / mode / f"seg_{sid:02d}"
         if fdir.exists() and not args.resume:
             shutil.rmtree(fdir)
         fdir.mkdir(parents=True, exist_ok=True)
@@ -4077,7 +4086,7 @@ def render_segments(args, ids):
 
 def render_stills(args, ids):
     sc = S["scene"]
-    out_dir = ROOT / "stills"
+    out_dir = LAYOUT.stills
     out_dir.mkdir(exist_ok=True)
     if args.still_frame:
         for frame in args.still_frame:
@@ -4097,7 +4106,7 @@ def render_stills(args, ids):
 
 # --------------------------------------------------------------------------- main
 def main():
-    global CFG, TL, SEGS, FPS, HOOK_END, RND
+    global CFG, TL, SEGS, FPS, HOOK_END, RND, LAYOUT
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     ap = argparse.ArgumentParser()
     for flag in ("--preview", "--stills", "--build-only", "--overwrite", "--resume", "--keep-frames"):
@@ -4105,12 +4114,14 @@ def main():
     ap.add_argument("--only", default="")
     ap.add_argument("--still-frame", type=int, action="append", help="Sample scene frames in stills mode")
     ap.add_argument("--seed", type=int, default=13)
-    args = ap.parse_args(argv)
-
     sys.path.insert(0, str(HERE))
-    from paths import require_isolated
+    from paths import Layout, add_aspect_argument, require_isolated
+    add_aspect_argument(ap)
+    args = ap.parse_args(argv)
+    LAYOUT = Layout(ROOT, args.aspect)
     require_isolated(ROOT)
     CFG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+    CFG["render"] = LAYOUT.render_profiles(CFG)
     tl_path = ROOT / "timeline.json"
     if not tl_path.exists():
         sys.exit("timeline.json not found - run 01_generate_audio.py first")
@@ -4148,13 +4159,13 @@ def main():
     for label, fn in steps:
         log(label)
         fn()
-    (ROOT / "build").mkdir(exist_ok=True)
+    LAYOUT.build.mkdir(exist_ok=True)
     check_narrated_scene()
-    blend = ROOT / "build" / "kedarnath_scene.blend"
+    blend = LAYOUT.build / "kedarnath_scene.blend"
     bpy.ops.file.pack_all()
     bpy.ops.wm.save_as_mainfile(filepath=str(blend))
-    (ROOT / "build" / "sfx_events.json").write_text(json.dumps(sorted(EVENTS, key=lambda e: e["t"]), indent=1), encoding="utf-8")
-    log(f"built in {time.time() - t0:.0f}s; saved {blend} and build/sfx_events.json ({len(EVENTS)} cues)")
+    (LAYOUT.build / "sfx_events.json").write_text(json.dumps(sorted(EVENTS, key=lambda e: e["t"]), indent=1), encoding="utf-8")
+    log(f"built in {time.time() - t0:.0f}s; saved {blend} and {LAYOUT.build / 'sfx_events.json'} ({len(EVENTS)} cues)")
     if args.build_only:
         return
     (render_stills if args.stills else render_segments)(args, ids)

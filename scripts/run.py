@@ -7,7 +7,7 @@ import shlex
 import subprocess
 import sys
 
-from paths import require_isolated
+from paths import Layout, add_aspect_argument, require_isolated
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_BLENDER = "/Applications/Blender.app/Contents/MacOS/Blender"
@@ -23,7 +23,10 @@ def main():
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--no-package", action="store_true", help="Compile for review without collecting the share package")
     parser.add_argument("--from-final", action="store_true", help="Derive preview from the finished final MP4")
+    parser.add_argument("--reuse-picture", action="store_true", help="Remix and remux an existing conformed picture")
+    add_aspect_argument(parser)
     args = parser.parse_args()
+    layout = Layout(ROOT, args.aspect)
     require_isolated(ROOT)
     if args.phase == "still" and args.frame is None:
         parser.error("still requires --frame")
@@ -31,6 +34,8 @@ def main():
         parser.error("--frame applies only to still")
     if args.from_final and (args.phase != "compile" or args.mode != "preview"):
         parser.error("--from-final requires compile --mode preview")
+    if args.reuse_picture and (args.phase != "compile" or args.from_final):
+        parser.error("--reuse-picture applies only to compile without --from-final")
     if args.no_package and args.phase != "compile":
         parser.error("--no-package applies only to compile")
     if args.only and args.phase not in {"still", "render"}:
@@ -55,20 +60,29 @@ def main():
         command = [python, "-B", str(ROOT / "scripts/compile.py"), *flags, "--overwrite"]
         if args.from_final:
             command.append("--from-final")
+        if args.reuse_picture:
+            command.append("--reuse-picture")
     else:
         command = [sys.executable, "-B", str(ROOT / "scripts/package.py")]
+    if layout.landscape:
+        command.extend(["--aspect", args.aspect])
     print(f"Workspace: {ROOT}\n{shlex.join(command)}", flush=True)
+    if layout.landscape:
+        print(f"16:9 paths: {layout.build}, {layout.renders}, {layout.stills}, "
+              f"{layout.movie(args.mode)}, {layout.manifest}", flush=True)
     if args.dry_run:
         return
-    environment = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", TMPDIR=str(ROOT / "tmp"))
+    if layout.landscape:
+        layout.tmp.mkdir(exist_ok=True)
+    environment = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", TMPDIR=str(layout.tmp))
     with (ROOT / "studio.lock").open("a") as guard:
         fcntl.flock(guard, fcntl.LOCK_EX | fcntl.LOCK_NB)
         if args.phase in {"render", "compile"}:
-            (ROOT / "share_package/manifest.json").unlink(missing_ok=True)
+            layout.manifest.unlink(missing_ok=True)
         subprocess.run(command, cwd=ROOT, env=environment, check=True)
         if args.phase == "compile" and not args.no_package:
             from package import collect_if_ready
-            collect_if_ready()
+            collect_if_ready(aspect=args.aspect)
 
 
 if __name__ == "__main__":

@@ -114,3 +114,51 @@ Expect 3,581 video frames (about 119.367 s) in the final and 1,791 frames (119.4
 - `audio/voice_master.wav` is the only recorded audio the scripts read. The compiler generates score, effects, thunder and the mastered mix. Individual takes named in historical timeline data are unused.
 - `assets/jai_shree_kedar_board.png` is the scene's sign texture. `video-metadata.json` supplies the title and description.
 - `assets/fonts/NotoSansDevanagari.ttf` supplies Hindi and Latin glyphs under SIL Open Font License 1.1, included in `assets/fonts/OFL.txt`. It comes from Google Fonts commit `2bc5d431b584d89e646214bf6cfa75494e76ceea`. Text metrics differ slightly from the production Kohinoor and Arial fonts, and the approximate-height banner uses a tilde.
+
+## Render a horizontal YouTube version
+
+Every phase accepts `--aspect 9:16` or `--aspect 16:9`. Omitting the flag selects the original portrait pipeline. Use the same aspect for each phase of a release. The default filenames and manifest are identical to the portrait workflow above.
+
+```sh
+"$V6_PYTHON" -B scripts/run.py build --aspect 16:9 --dry-run
+"$V6_PYTHON" -B scripts/run.py still --mode preview --aspect 16:9 --only 4 --frame 1468
+"$V6_PYTHON" -B scripts/run.py render --mode preview --aspect 16:9 --only 4
+
+# Render all segments before compiling an independent preview.
+"$V6_PYTHON" -B scripts/run.py render --mode preview --aspect 16:9
+"$V6_PYTHON" -B scripts/run.py compile --mode preview --aspect 16:9 --no-package
+
+# Full-resolution workflow, after review.
+"$V6_PYTHON" -B scripts/run.py render --mode final --aspect 16:9
+"$V6_PYTHON" -B scripts/run.py compile --mode final --aspect 16:9 --no-package
+"$V6_PYTHON" -B scripts/run.py compile --mode preview --aspect 16:9 --from-final --no-package
+"$V6_PYTHON" -B scripts/run.py package --aspect 16:9
+```
+
+Landscape uses 1920 × 1080 at 30 fps and 960 × 540 at 15 fps. Cameras retain the shots' vertical field of view and reveal additional scenery to either side. The compositor sizes Hindi captions and callouts by frame height, places them inside landscape safe areas, and keeps the original cue timing. Landscape geometry and captions are regenerated at their target aspect.
+
+| Landscape phase | Paths |
+| --- | --- |
+| Blender | `build_16x9/`, `renders_16x9/`, `stills_16x9/` |
+| Compile | `deliverables/final_16x9.mp4`, `deliverables/preview_16x9.mp4`, `deliverables/kedarnath-hi_16x9.srt` |
+| Package | `share_package/Kedarnath-16x9.mp4`, `Kedarnath-16x9-preview.mp4`, `Kedarnath-16x9-hi.srt`, `manifest_16x9.json`, `audio_16x9/`, `stills_16x9/`, and `video-metadata_16x9.json` |
+
+The landscape smoke-test images land in `stills_16x9/frame_1468.jpg` and `renders_16x9/preview/seg_04.mp4`. Portrait and landscape use separate clips, frames, build files, and package manifests. Run the FFprobe and FFmpeg checks above against the `_16x9.mp4` files when validating landscape output.
+
+## Remaster audio from an existing picture
+
+Final and independent preview compilation use the same score and generate effects and thunder from the saved timeline and scene event file. The compiler validates the score and adds it at a fixed low gain after mastering dialogue and effects. Its gain stays fixed through speech and pauses. The optional `--from-final` preview reuses the verified final master audio and skips synthesis.
+
+Use `--reuse-picture` after audio-only changes. It reads the existing conformed `build/final/graded_graphics_final.mp4` and scene cues, regenerates the mix, and copies the encoded video stream into a fresh MP4. It preserves the existing picture, including its baked titles and captions. For landscape, pass `--aspect 16:9` to each phase so the compiler reads `build_16x9/` and updates only the landscape deliverables. Use `--mode preview` with `--reuse-picture` to remix an independently conformed preview.
+
+```sh
+"$V6_PYTHON" -B scripts/run.py compile --mode final --reuse-picture --no-package
+"$V6_PYTHON" -B scripts/run.py compile --mode preview --from-final --no-package
+"$V6_PYTHON" -B scripts/run.py package
+```
+
+Mix controls are in `config.json` under `audio.mix`. The packaged score stem is the standalone score before the fixed gain is applied. The only required recorded input remains `audio/voice_master.wav`.
+
+### Use a local score recording
+
+For the V5 reference sound, supply your own copy of `real_bansuri.mp3` in `audio/`, set `audio.mix.score_file` to `audio/real_bansuri.mp3`, and set `audio.mix.score_gain` to `0.075`. This applies a fixed −22.5 dB gain to the supplied score. The compiler uses one recording as the score and replaces the synth pad. It trims the recording to the cut and fades the end. A configured recording must exist within the workspace and be long enough for the cut. A null `score_file` selects the portable synthesis fallback. The supplied recording itself is kept in production and is excluded from the source bundle.

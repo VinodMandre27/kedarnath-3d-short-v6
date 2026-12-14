@@ -8,3 +8,7 @@
 __pycache__/
 *.py[cod]
 .DS_Store
+/build_16x9/
+/renders_16x9/
+/stills_16x9/
+/tmp_16x9/

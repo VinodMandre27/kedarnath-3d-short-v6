@@ -18,7 +18,10 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont, features
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-WORK = ROOT / "build"
+from paths import Layout, add_aspect_argument, require_isolated
+
+LAYOUT = Layout(ROOT)
+WORK = LAYOUT.build
 GOLD = "#FFD54F"
 ANTIQUE_GOLD = "#D4AF37"
 # Editorial breaks follow the Hindi syntax. The aligned recording supplies all times.
@@ -57,7 +60,8 @@ class Graphics:
         if not features.check_feature("raqm"):
             raise RuntimeError("Install Pillow with libraqm for Devanagari shaping")
         self.width, self.height = width, height
-        self.ratio = width / 1080
+        self.landscape = LAYOUT.landscape
+        self.ratio = (height if self.landscape else width) / 1080
         font_path = Path(config["captions"]["font_path"])
         self.devanagari = str(font_path if font_path.is_absolute() else ROOT / font_path)
         # A full-width scrim fades smoothly from transparent into the lower frame.
@@ -84,7 +88,7 @@ class Graphics:
                 raise ValueError(f"Incomplete captions for segment {seg['id']}")
         self.starts = [phrase[0] for phrase in self.phrases]
         self.tracks = {name: {int(f): xy for f,xy in track.items()}
-                       for name,track in read_json(ROOT/"build/hud_tracks.json").items()}
+                       for name,track in read_json(LAYOUT.build/"hud_tracks.json").items()}
         self.fps = timeline["fps"]
         self.labels = {
             "nandi": ("NANDI", "नंदी · गर्भगृह की ओर मुख"),
@@ -112,7 +116,8 @@ class Graphics:
             text = text.upper() if i==0 else text
             rows.append((text,face,face.getbbox(text)))
         pad,gap = self.px(21),self.px(10)
-        width = max(round(.61*self.width),max(b[2]-b[0] for _,_,b in rows)+self.px(80))
+        width = max(round((.36 if self.landscape else .61)*self.width),
+                    max(b[2]-b[0] for _,_,b in rows)+self.px(80))
         height = 2*pad+gap+sum(b[3]-b[1] for _,_,b in rows)
         plate = Image.new("RGBA",(width,height),(12,15,22,214))
         draw = ImageDraw.Draw(plate)
@@ -156,7 +161,7 @@ class Graphics:
             widths = [face.getlength(w,language="hi") for w in words]
             space = face.getlength(" ")
             width = math.ceil(sum(widths)+space*(len(words)-1))+2*pad
-            if width <= self.width*.89:
+            if width <= self.width*(.80 if self.landscape else .89):
                 break
             size -= 1
         asc,desc = face.getmetrics()
@@ -223,7 +228,7 @@ class Graphics:
                     scale = .94+.06*settle
                     sprite = sprite.resize(tuple(round(n*scale) for n in sprite.size),
                                            Image.Resampling.LANCZOS)
-                y = round(self.height*.795 - sprite.height/2 + self.px(15)*(1-settle))
+                y = round(self.height*(.86 if self.landscape else .795) - sprite.height/2 + self.px(15)*(1-settle))
                 image.paste(sprite,((self.width-sprite.width)//2,y),sprite)
         return image
 
@@ -265,7 +270,7 @@ def transition_frames(frames):
 def decoded_frames(timeline, mode, w, h, fps, output_end, grade):
     step = round(timeline["fps"]/fps)
     for seg in timeline["segments"]:
-        src = ROOT/"renders"/mode/f"seg_{seg['id']:02d}.mp4"
+        src = LAYOUT.renders/mode/f"seg_{seg['id']:02d}.mp4"
         cmd = ["ffmpeg","-v","error","-i",str(src),"-vf",grade,"-pix_fmt","rgb24","-f","rawvideo","pipe:1"]
         with subprocess.Popen(cmd,stdout=subprocess.PIPE) as reader:
             first = (seg["scene_start_frame"] + step - 1) // step
@@ -343,13 +348,13 @@ def thunder_wave(q, noise, pitch, span):
     return attack + valley*np.clip((min(span,2.60)-q)/.20,0,1)
 
 
-def synth_beds(timeline, duration):
+def synth_beds(timeline, duration, score_file):
     sr = 44100
     t = np.arange(math.ceil(duration*sr),dtype=np.float64)/sr
     rng = np.random.default_rng(5059)
     fx = np.zeros((len(t),2),dtype=np.float32)
     thunder = np.zeros_like(fx)
-    for ev in read_json(ROOT/"build/sfx_events.json"):
+    for ev in read_json(LAYOUT.build/"sfx_events.json"):
         k,start = ev["type"],ev["t"]
         span = ev.get("t1",start+({"whoosh":0.35,"boulder":1.25,"clank":0.78}.get(k,0.62)))-start
         a = round(start*sr)
@@ -386,6 +391,19 @@ def synth_beds(timeline, duration):
     stereo_file(thunder_file, .78*np.tanh(thunder), sr)
     effects = WORK/"sfx_bus_v5.wav"
     stereo_file(effects,0.78*np.tanh(fx),sr)
+    bed = WORK / "ambient_score_v5.wav"
+    if score_file is not None:
+        fade_start = max(0, duration - .9)
+        run(["ffmpeg", "-nostdin", "-y", "-v", "error", "-i", score_file,
+             "-map", "0:a:0", "-t", str(duration),
+             "-af", f"afade=t=out:st={fade_start:.6f}:d=0.9",
+             "-ar", str(sr), "-ac", "2", "-c:a", "pcm_s16le", bed])
+        with wave.open(str(bed), "rb") as stream:
+            if stream.getnframes() < round((duration - .05) * sr):
+                raise ValueError(f"Score recording is shorter than the edit: {score_file}")
+        print(f"Score source: {score_file.relative_to(ROOT)}", flush=True)
+        return effects, bed, thunder_file
+
     resolve = timeline["segments"][-1]["scene_start"]
     blend = np.clip((t-resolve)/1.4,0,1)
     blend = blend*blend*(3-2*blend)
@@ -397,34 +415,55 @@ def synth_beds(timeline, duration):
         def tone(hz):
             return np.sin(2*np.pi*hz*t+drift+channel*0.16)
         root = 73.416
-        common = 0.19*tone(root)+0.12*tone(root*1.5)+0.06*tone(root*2)
+        # Light upper harmonics carry the score on small speakers.
+        common = (0.19*tone(root)+0.12*tone(root*1.5)+0.06*tone(root*2)
+                  +0.038*tone(root*5)+0.024*tone(root*7))
         minor = 0.10*tone(174.614)+storm*0.065*tone(155.563)
         major = 0.14*tone(184.997)+0.09*tone(220)+0.075*tone(293.665)
         air = np.interp(t,t[::220],rng.normal(0,0.018,len(t[::220]))) + rng.normal(0,0.006,len(t))
         pad[:,channel] = swell*(common+(1-blend)*minor+blend*major + air*(1+storm) + storm*(.07*tone(48)+.035*tone(51.1)))
-    bed = WORK/"ambient_score_v5.wav"
     stereo_file(bed,pad,sr)
     return effects,bed,thunder_file
 
 
-def master(video,out,timeline,output_end,fps):
-    fx,bed,thunder = synth_beds(timeline,output_end)
+def check_score(source, gain):
+    if not 0 < gain <= 1:
+        raise ValueError("Score gain must be above zero and at most unity")
+    with wave.open(str(source), "rb") as stream:
+        samples = np.frombuffer(stream.readframes(stream.getnframes()), dtype="<i2").astype(np.float32) / 32768
+    rms = float(np.sqrt(np.mean(samples**2)))
+    if not rms > 10 ** (-34 / 20):
+        raise ValueError("The source score is too quiet. Check the configured music file.")
+    print(f"Fixed score gain: {20*math.log10(gain):.2f} dB, "
+          f"score RMS in mix: {20*math.log10(rms*gain):.2f} dBFS", flush=True)
+
+
+def master(video,out,timeline,output_end,profile,levels):
+    fps = profile["fps"]
+    configured_source = levels.get("score_file")
+    score_file = None
+    if configured_source:
+        score_file = (ROOT / configured_source).resolve()
+        if not score_file.is_relative_to(ROOT) or not score_file.is_file():
+            raise ValueError("Configured score must be an existing audio file inside the workspace")
+    fx,bed,thunder = synth_beds(timeline,output_end,score_file)
+    score_gain = float(levels["score_gain"])
+    check_score(bed, score_gain)
     premix = WORK/"premix_v5.wav"
     mix = ("[0:a]aresample=48000,aformat=channel_layouts=stereo,equalizer=f=160:t=q:w=.85:g=2,"
            "adynamicequalizer=dfrequency=6500:tfrequency=6500:dqfactor=1.6:tqfactor=1.8:"
            "threshold=.035:mode=cutabove:range=2.5:ratio=2:attack=3:release=65,"
-           f"apad=whole_dur={output_end},atrim=duration={output_end},asplit=3[voice][key][thunderkey];"
-           "[1:a]volume=0.68[fx];[2:a]volume=0.18[pad];"
-           "[fx][pad]amix=inputs=2:normalize=0[bed];"
-           "[bed][key]sidechaincompress=threshold=0.022:ratio=5:attack=14:release=230[ducked];"
-           "[3:a]volume=0.68,volume=8dB,asplit=2[dry][wet];"
+           f"apad=whole_dur={output_end},atrim=duration={output_end},asplit=3[voice][fxkey][thunderkey];"
+           f"[1:a]volume={float(levels['effects_gain'])}[fx];"
+           "[fx][fxkey]sidechaincompress=threshold=0.022:ratio=5:attack=14:release=230[duckedfx];"
+           "[2:a]volume=0.68,volume=8dB,asplit=2[dry][wet];"
            "[wet][thunderkey]sidechaincompress=threshold=.012:ratio=8:attack=6:release=180[compressed];"
            "[dry][compressed]amix=weights='0.708 0.292':normalize=0[storm];"
-           "[voice][ducked][storm]amix=inputs=3:duration=first:normalize=0[mix]")
-    run(["ffmpeg","-y","-v","error","-i",ROOT/"audio/voice_master.wav","-i",fx,"-i",bed,"-i",thunder,
+           "[voice][duckedfx][storm]amix=inputs=3:duration=first:normalize=0[mix]")
+    run(["ffmpeg","-y","-v","error","-i",ROOT/"audio/voice_master.wav","-i",fx,"-i",thunder,
          "-filter_complex",mix,"-map","[mix]","-ar","48000","-ac","2","-c:a","pcm_f32le",premix])
     # Leave headroom for intersample peaks created by AAC encoding.
-    norm = "loudnorm=I=-14:TP=-2.1:LRA=11"
+    norm = "loudnorm=I=-14:TP=-2.8:LRA=11"
     stats = run(["ffmpeg","-hide_banner","-i",premix,"-af",norm+":print_format=json","-f","null","-"],
                 capture_output=True,text=True).stderr
     measured = json.loads(stats[stats.rindex("{"):stats.rindex("}")+1])
@@ -433,18 +472,25 @@ def master(video,out,timeline,output_end,fps):
     master_audio = WORK/"master.wav"
     picture_samples = round(math.ceil(output_end * fps) * 48000 / fps)
     tail = f",aresample=48000,apad=whole_len={picture_samples},atrim=end_sample={picture_samples}"
-    run(["ffmpeg","-y","-v","error","-i",premix,"-af",norm + tail,
-         "-ar","48000","-c:a","pcm_s24le",master_audio])
+    # Add the flute after voice/effects mastering so no dialogue-driven gain
+    # changes or mastering limiter can raise it during pauses.
+    final_mix = (f"[0:a]{norm}{tail}[dialogue];"
+                 f"[1:a]aresample=48000,volume={score_gain}[score];"
+                 "[dialogue][score]amix=inputs=2:duration=first:normalize=0[mix]")
+    run(["ffmpeg","-y","-v","error","-i",premix,"-i",bed,"-filter_complex",final_mix,
+         "-map","[mix]","-ar","48000","-c:a","pcm_s24le",master_audio])
     temp = WORK / (out.stem + ".partial.mp4")
     run(["ffmpeg","-y","-v","error","-i",video,"-i",master_audio,"-map","0:v","-map","1:a","-c:v","copy",
          "-ar","48000","-c:a","aac","-b:a","256k","-movflags","+faststart",temp])
+    from package import probe_video
+    probe_video(temp, profile, output_end)
     temp.replace(out)
 
 
 def preview_from_final(config, duration, destination):
     """Create the review resolution from the same fully conformed picture."""
     profile = config["render"]["preview"]
-    source = ROOT / "deliverables/final.mp4"
+    source = LAYOUT.movie("final")
     from package import probe_video
     probe_video(source, config["render"]["final"], duration)
     fps = profile["fps"]
@@ -453,7 +499,7 @@ def preview_from_final(config, duration, destination):
     picture = f'fps={fps}:eof_action=pass,scale={profile["width"]}:{profile["height"]}:flags=lanczos'
     temporary = WORK / "preview-from-final.part.mp4"
     run(["ffmpeg", "-nostdin", "-y", "-v", "error", "-i", source,
-         "-i", ROOT/"build/final/master.wav", "-map", "0:v:0", "-map", "1:a:0",
+         "-i", LAYOUT.build/"final/master.wav", "-map", "0:v:0", "-map", "1:a:0",
          "-vf", picture, "-frames:v", frames,
          "-af", f"apad=whole_len={audio_samples},atrim=end_sample={audio_samples}",
          "-c:v", "libx264", "-crf", "19", "-preset", "fast", "-pix_fmt", "yuv420p",
@@ -464,34 +510,43 @@ def preview_from_final(config, duration, destination):
 
 
 def main():
-    global WORK
-    from paths import require_isolated
+    global LAYOUT, WORK
     require_isolated(ROOT)
     cli = argparse.ArgumentParser()
     cli.add_argument("--preview",action="store_true")
     cli.add_argument("--overwrite",action="store_true")
-    cli.add_argument("--from-final", action="store_true", help="Derive preview from the conformed final master")
+    media_source = cli.add_mutually_exclusive_group()
+    media_source.add_argument("--from-final", action="store_true", help="Derive preview from the conformed final master")
+    media_source.add_argument("--reuse-picture", action="store_true", help="Remux the existing conformed picture with a fresh mix")
+    add_aspect_argument(cli)
     args = cli.parse_args()
+    LAYOUT = Layout(ROOT, args.aspect)
     if args.from_final and not args.preview:
         cli.error("--from-final requires --preview")
     mode = "preview" if args.preview else "final"
-    WORK = ROOT/"build"/mode
+    WORK = LAYOUT.build/mode
     WORK.mkdir(exist_ok=True)
-    out = ROOT/"deliverables"/f"{mode}.mp4"
+    out = LAYOUT.movie(mode)
     out.parent.mkdir(parents=True, exist_ok=True)
     if out.exists() and not args.overwrite:
         raise FileExistsError(f"{out} exists. Use --overwrite to replace it.")
     config,timeline = read_json(ROOT/"config.json"),read_json(ROOT/"timeline.json")
+    config["render"] = LAYOUT.render_profiles(config)
     r = config["render"][mode]
     graphics = Graphics(config,timeline,r["width"],r["height"])
     output_end = max(timeline["total_duration"], graphics.phrases[-1][1] + 1.20)
     if args.from_final:
         preview_from_final(config, output_end, out)
     else:
-        video = picture(config,timeline,mode,graphics,output_end)
-        master(video,out,timeline,output_end,r["fps"])
+        if args.reuse_picture:
+            video = WORK / f"graded_graphics_{mode}.mp4"
+            if not video.is_file():
+                raise FileNotFoundError(f"{video} is required for --reuse-picture")
+        else:
+            video = picture(config,timeline,mode,graphics,output_end)
+        master(video,out,timeline,output_end,r,config["audio"]["mix"])
     from package import write_subtitles
-    write_subtitles(ROOT/"deliverables/kedarnath-hi.srt", graphics.phrases)
+    write_subtitles(LAYOUT.subtitles, graphics.phrases)
     print(f"Wrote {out}",flush=True)
 
 
